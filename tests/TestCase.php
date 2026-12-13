@@ -2,16 +2,16 @@
 
 namespace C6Digital\PasswordlessLogin\Tests;
 
+use App\Models\User;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
 use C6Digital\PasswordlessLogin\PasswordlessLoginServiceProvider;
+use C6Digital\PasswordlessLogin\Tests\Fixtures\TestPanelProvider;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
 use Filament\Infolists\InfolistsServiceProvider;
 use Filament\Notifications\NotificationsServiceProvider;
-use Filament\SpatieLaravelSettingsPluginServiceProvider;
-use Filament\SpatieLaravelTranslatablePluginServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
@@ -21,9 +21,9 @@ use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 class TestCase extends Orchestra
 {
-    protected function setUp(): void
+    protected function defineDatabaseMigrations(): void
     {
-        parent::setUp();
+        $this->loadLaravelMigrations();
     }
 
     protected function getPackageProviders($app)
@@ -42,16 +42,15 @@ class TestCase extends Orchestra
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
             PasswordlessLoginServiceProvider::class,
+            TestPanelProvider::class,
         ];
     }
 
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
-
-        /*
-        $migration = include __DIR__.'/../database/migrations/create_filament-passwordless-login_table.php.stub';
-        $migration->up();
-        */
+        config()->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
+        config()->set('mail.default', 'array');
+        config()->set('auth.providers.users.model', User::class);
     }
 }
