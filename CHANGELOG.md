@@ -2,6 +2,16 @@
 
 All notable changes to `filament-passwordless-login` will be documented in this file.
 
+## v1.1.0 - 2026-12-13
+
+### What's Changed
+
+* Support Laravel 13 on the Filament 3 line by @c6andy in https://github.com/c6digital/filament-passwordless-login/pull/14
+
+For Filament 3. For Filament 4 or 5, use `^2.0`.
+
+**Full Changelog**: https://github.com/c6digital/filament-passwordless-login/compare/v1.0.0...v1.1.0
+
 ## v2.0.0 - 2026-09-03
 
 ### What's Changed
