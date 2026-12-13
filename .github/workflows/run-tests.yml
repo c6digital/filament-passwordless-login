@@ -2,9 +2,9 @@ name: run-tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 1.x]
   pull_request:
-    branches: [main]
+    branches: [main, 1.x]
 
 jobs:
   test:
@@ -13,11 +13,11 @@ jobs:
       fail-fast: true
       matrix:
         os: [ubuntu-latest, windows-latest]
-        php: [8.3, 8.2]
-        laravel: [12.*, 11.*]
+        php: [8.4, 8.3]
+        laravel: [13.*, 12.*]
         stability: [prefer-lowest, prefer-stable]
         include:
-          - laravel: 11.*
+          - laravel: 13.*
             carbon: 3.*
           - laravel: 12.*
             carbon: 3.*

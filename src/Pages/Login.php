@@ -21,6 +21,9 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @property Form $form
+ */
 class Login extends SimplePage
 {
     use InteractsWithFormActions;

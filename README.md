@@ -7,6 +7,15 @@
 
 This package provides a new Login component that replaces the traditional email and password form with a simple passwordless login form.
 
+## Version compatibility
+
+| Package | Filament | Laravel          | PHP    |
+|---------|----------|------------------|--------|
+| `^2.0`  | 4.x, 5.x | 11.x, 12.x, 13.x | 8.2+   |
+| `^1.1`  | 3.x      | 11.x, 12.x, 13.x | 8.1+   |
+
+This `1.x` branch is for Filament 3. New features go into `2.x`.
+
 ## Installation
 
 You can install the package via composer:
